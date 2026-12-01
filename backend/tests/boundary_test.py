@@ -1,5 +1,5 @@
 import pytest
-from boundary import find_crossing_bound_indices, positive_and_negative_indices
+from backend.services.calculations.boundary import find_crossing_bound_indices, positive_and_negative_indices
 
 @pytest.mark.parametrize("values, expected", [
     ([3,2,1,0,-1,-2,-3,-2,-1,0,1,2,3], [(3, 4), (8, 9)]),
