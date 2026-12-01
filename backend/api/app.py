@@ -1,11 +1,9 @@
 from flask import Flask, request
-from sqlalchemy import create_engine, and_
+from sqlalchemy import and_
 from backend.models.models import TLE
-from backend.models.models import db_session, get_engine
+from backend.services.database.database_utils import with_session
 
 app = Flask(__name__)
-
-engine = get_engine()
 
 # A mapping from string operators to SQLAlchemy functions
 operator_mapping = {
@@ -18,14 +16,16 @@ operator_mapping = {
 }
 
 @app.route('/query', methods=['GET'])
-@db_session(engine)
+@with_session
 def query_tle(session):
     # Extract parameters from JSON object received from front end
-    params = request.json
-    
+    params = request.get_json(silent=True)
+    if not isinstance(params, dict):
+        return {"error": "Request body must be a JSON object"}, 400
+
     # Validate the parameters
     def validate_params(params):
-        valid_cols = set(TLE.__table__.columns)
+        valid_cols = set(TLE.__table__.columns.keys())
         valid_params = {}
         for column, operations in params.items():
             if column not in valid_cols:

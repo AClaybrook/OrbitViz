@@ -5,11 +5,12 @@ BASE_DIR = os.path.dirname(__file__)
 
 def setup_directories(dir_names):
     """Defines the directory paths for the project.
-    Creates the directories if they don't exist."""
+    Only the data directories are created on import; code directories are just path names."""
     paths = {}
     for name, rel_path in dir_names.items():
         abs_path = os.path.join(BASE_DIR, rel_path)
-        os.makedirs(abs_path, exist_ok=True)
+        if rel_path == "data" or rel_path.startswith("data/"):
+            os.makedirs(abs_path, exist_ok=True)
         paths[name] = abs_path
     return paths
 

@@ -1,6 +1,5 @@
 from sqlalchemy import create_engine, Column, Integer, String, Float, Table, PrimaryKeyConstraint, and_, UniqueConstraint
-from sqlalchemy.ext.declarative import declarative_base, declared_attr
-from sqlalchemy.orm import sessionmaker, foreign
+from sqlalchemy.orm import sessionmaker, foreign, declarative_base
 from sgp4.io import twoline2rv
 from sgp4.earth_gravity import wgs72
 from typing import Union, Tuple
@@ -11,7 +10,6 @@ import sqlite3
 import os
 from config import DB_URI, DB_PATH
 from sqlalchemy import create_engine, Column, Integer, String, Float, ForeignKey, DateTime, Index
-from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
 import json
 from datetime import datetime
