@@ -16,6 +16,7 @@ SCRIPT=$BASE_DIR/backend/services/data_fetching/celestrak.py
 # │ │ │ │ │
 # │ │ │ │ │
 # * * * * * <command to execute>
-# Run celetrak.py every hour
-*/5 * * * * cd $BASE_DIR && $PYTHON_VENV $SCRIPT >> $LOG_FILE 2>&1
+# Run celestrak.py at the top of every hour. Run as a module so the repo root
+# is on sys.path (config and backend imports fail when run by file path).
+0 * * * * cd $BASE_DIR && $PYTHON_VENV -m backend.services.data_fetching.celestrak >> $LOG_FILE 2>&1
 # Leave a blank line at the end of this file
